@@ -1,10 +1,12 @@
 import pygame
+import sys
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import SCREEN_HEIGHT
 from constants import SCREEN_WIDTH
 from logger import log_state
+from logger import log_event
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -32,8 +34,16 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-        screen.fill("black")
+    
         updatable.update(dt)
+        
+        for asteroid in asteroids:
+            if asteroid.colides_with(player):
+                log_event("player_hit")
+                print("Game Over!")
+                sys.exit()
+        
+        screen.fill("black")
         for object in drawable:
             object.draw(screen)
         pygame.display.flip()
